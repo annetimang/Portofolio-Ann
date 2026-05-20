@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional</title>
+    <!-- Font Google untuk tampilan estetik -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & ROOT STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #FFF5F5;
+            --main-pink: #FFD1D1;
+            --dark-pink: #FFAAA6;
+            --text-dark: #4A4A4A;
+            --text-light: #8E8E8E;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 245, 245, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--dark-pink);
+            text-decoration: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-left: 35px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dark-pink);
+        }
+
+        /* --- GLOBAL SECTION STYLE --- */
+        section {
+            padding: 100px 10% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--dark-pink);
+            border-radius: 2px;
+        }
+
+        /* --- HOME SECTION --- */
+        #home {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .home-text h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .home-text h1 span {
+            color: var(--dark-pink);
+        }
+
+        .home-text h3 {
+            font-size: 24px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--dark-pink);
+            color: var(--white);
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 170, 166, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 170, 166, 0.6);
+        }
+
+        .home-img {
+            position: relative;
+        }
+
+        /* Bingkai foto profil estetik */
+        .profile-frame {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: var(--main-pink);
+            border: 8px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Elemen Dekoratif Awan/Lingkaran Soft */
+        .shape-deco {
+            position: absolute;
+            background: rgba(255, 210, 210, 0.4);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(5px);
+        }
+        .shape-1 { width: 100px; height: 100px; top: -20px; left: -20px; }
+        .shape-2 { width: 150px; height: 150px; bottom: -30px; right: -20px; background: rgba(255, 170, 166, 0.2); }
+
+        /* --- ABOUT & BIODATA --- */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .biodata-card {
+            flex: 1;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--dark-pink);
+        }
+
+        .biodata-card h4 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: var(--dark-pink);
+        }
+
+        .biodata-item {
+            margin-bottom: 12px;
+            display: flex;
+        }
+
+        .biodata-label {
+            width: 150px;
+            font-weight: 600;
+        }
+
+        /* --- TIMELINE (PENDIDIKAN & ORGANISASI) --- */
+        .resume-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .resume-box h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: var(--dark-pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline {
+            border-left: 3px solid var(--main-pink);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--dark-pink);
+            border: 2px solid var(--white);
+        }
+
+        .time {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-pink);
+            background: rgba(255, 170, 166, 0.1);
+            padding: 2px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item h5 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        /* --- SKILLS & KETERAMPILAN --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.01);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--dark-pink);
+        }
+
+        .skill-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .skill-card h4 {
+            margin-bottom: 10px;
+        }
+
+        .skill-bar-bg {
+            background: var(--bg-color);
+            height: 8px;
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--dark-pink);
+            border-radius: 5px;
+        }
+
+        /* --- PROJECTS & KARYA --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: var(--main-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            background: var(--bg-color);
+            padding: 4px 10px;
+            border-radius: 10px;
+            color: var(--dark-pink);
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--white);
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            color: var(--text-light);
+            border-top: 2px solid var(--main-pink);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            nav a { margin-left: 15px; font-size: 14px; }
+            #home { flex-direction: column-reverse; text-align: center; padding-top: 140px; }
+            .about-container { flex-direction: column; }
+            .resume-container { grid-template-columns: 1fr; }
+            section { padding: 80px 5% 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="#home" class="logo">Portofolio Anne</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#resume">Resume</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="home-text">
+            <h3>Hello, Welcome to my Portofolio</h3>
+            <!-- Ganti dengan namamu -->
+            <h1>Saya <span>Anne Timang</span></h1>
+            <h3>Junior Developer / Designer</h3>
+            <p style="margin-bottom: 30px; max-width: 600px; color: var(--text-light);">
+                Fokus dalam menciptakan solusi digital yang solutif, fungsional, dan memiliki estetika visual yang menarik.
+            </p>
+            <a href="#about" class="btn">Kenali Saya Lebih Lanjut</a>
+        </div>
+        <div class="home-img">
+            <!-- Elemen Dekorasi Soft Pink -->
+            <div class="shape-deco shape-1"></div>
+            <div class="shape-deco shape-2"></div>
+            <div class="profile-frame">
+                <!-- Ganti link gambar di bawah ini dengan fotomu (bisa file lokal/URL) -->
+                <img src="Foto Profile.jpeg" alt="Foto Profil Resmi">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & BIODATA SECTION -->
+    <section id="about">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-container">
+            <div class="about-content">
+                <p>
+                    Saya adalah seorang profesional yang berdedikasi tinggi di bidang teknologi dan desain. Memiliki ketertarikan kuat dalam pengembangan sistem backend, manajemen basis data, serta perancangan antarmuka pengguna (UI/UX) yang ramah pengguna.
+                </p>
+                <p>
+                    Dengan pengalaman berorganisasi dan mengerjakan berbagai proyek akademis maupun profesional, saya terbiasa bekerja dalam tim, beradaptasi dengan teknologi baru, dan menyelesaikan masalah secara efisien dan logis.
+                </p>
+            </div>
+            
+            <div class="biodata-card">
+                <h4>Biodata Lengkap</h4>
+                <div class="biodata-item">
+                    <div class="biodata-label">Nama Lengkap</div>
+                    <div>: Anne Timang</div>
+                </div>
+                <div class="biodata-item">
+                    <div class="biodata-label">Tempat, Tgl Lahir</div>
+                    <div>: Karua, 02 Februari 2006</div>
+                </div>
+                <div class="biodata-item">
+                    <div class="biodata-label">Email</div>
+                    <div>: anti82881@gmail.com</div>
+                </div>
+                <div class="biodata-item">
+                    <div class="biodata-label">Lokasi</div>
+                    <div>: Pekanbaru, Indonesia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUME (PENDIDIKAN & ORGANISASI) SECTION -->
+    <section id="resume" style="background-color: #FFFDFD;">
+        <h2 class="section-title">Resume</h2>
+        <div class="resume-container">
+            
+            <!-- Pendidikan -->
+            <div class="resume-box">
+                
+                <h3>🎓 Riwayat Pendidikan</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="time">2025 - Sekarang</span>
+                        <h4>S1 Teknologi Informasi</h4>
+                        <h5>President University</h5>
+                        <p>Fokus pada pengembangan perangkat lunak, arsitektur basis data, dan pemrograman berbasis objek.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">2024 - Sekarang</span>
+                        <h4>S1 Manajemen</h4>
+                        <h5>Universitas Terbuka</h5>
+                        <p>Mempelajari dasar-dasar manajemen, kepemimpinan, dan strategi bisnis.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">2021 - 2024</span>
+                        <h4>SMK Usaha Perjalanan Wisata</h4>
+                        <h5>SMKS Tunas Bangsa Pariwisata Mimika</h5>
+                        <p>Memperoleh pengetahuan praktis dalam bidang perjalanan wisata, pelayanan pelanggan, dan manajemen operasional.</p>
+                </div>
+            </div>
+
+            <!-- Organisasi -->
+            <div class="resume-box">
+                <h3>👥 Riwayat Organisasi</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="time">2026</span>
+                        <h4>Sekretaris</h4>
+                        <h5>President University Major Association</h5>
+                        <p>Bertanggung jawab atas manajemen dokumen, komunikasi internal, dan koordinasi kegiatan organisasi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">2025</span>
+                        <h4>Anggota Divisi Kreatif & Humas</h4>
+                        <h5>PUPCL</h5>
+                        <p>Menyumbangkan ide kreatif, mengelola komunikasi publik, dan berkontribusi dalam penyelenggaraan kegiatan organisasi.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Keahlian & Keterampilan</h2>
+        <div class="skills-container">
+            
+            <div class="skill-card">
+                <span class="skill-icon">💻</span>
+                <h4>Backend Development</h4>
+                <p>Java, PHP, Node.js, Laravel</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🗄️</span>
+                <h4>Database Management</h4>
+                <p>SQL, MySQL, PostgreSQL</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🎨</span>
+                <h4>UI/UX & Frontend</h4>
+                <p>HTML, CSS, Java Swing, Figma</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🗣️</span>
+                <h4>Keterampilan Interpersonal</h4>
+                <p>Public Speaking, Kepemimpinan</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 90%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" style="background-color: #FFFDFD;">
+        <h2 class="section-title">Karya & Project</h2>
+        <div class="project-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <!-- Ganti dengan gambar project-mu jika ada -->
+                    <img src="SAFFLIX.jpeg" alt="Preview Project Cinema Dashboard">
+                </div>
+                <div class="project-info">
+                    <h4>Cinema Management Dashboard</h4>
+                    <p>Aplikasi berbasis desktop untuk mengelola jadwal penayangan film, transaksi tiket, dan laporan keuangan bioskop secara terpusat.</p>
+                    <div class="project-tags">
+                        <span class="tag">Java Swing</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">MVC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="EcoEarn.png" alt="Preview Project Eco App">
+                </div>
+                <div class="project-info">
+                    <h4>EcoEarn Application</h4>
+                    <p>Sistem informasi berbasis web yang memfasilitasi transaksi manajemen sampah kering menjadi poin bernilai ekonomi untuk masyarakat.</p>
+                    <div class="project-tags">
+                        <span class="tag">Laravel</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="Esbd.png"Preview Project Enterprise Planning">
+                </div>
+                <div class="project-info">
+                    <h4>Sistem Operasional Bisnis Mandiri</h4>
+                    <p>Perancangan dokumen perencanaan bisnis komprehensif, mencakup analisis pasar, manajemen risiko, serta proyeksi finansial startup kuliner.</p>
+                    <div class="project-tags">
+                        <span class="tag">Business Plan</span>
+                        <span class="tag">Management</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Portofolio Profesional. By Anne ✨</p>
+    </footer>
+
+</body>
+</html>
